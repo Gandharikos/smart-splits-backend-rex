@@ -14,6 +14,16 @@ describe('detect()', function()
     assert.is_true(backend.detect())
   end)
 
+  it('detects a pane without REX_SESSION', function()
+    vim.env.REX_SESSION = nil
+    assert.is_true(require('smart-splits-backend-rex').detect())
+  end)
+
+  it('rejects an empty block even with REX_SESSION set', function()
+    vim.env.REX_BLOCK = ''
+    assert.is_false(require('smart-splits-backend-rex').detect())
+  end)
+
   it('returns false outside Rex', function()
     local backend = require('smart-splits-backend-rex')
     h.leave_rex()
